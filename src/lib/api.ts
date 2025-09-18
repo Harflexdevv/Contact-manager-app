@@ -49,6 +49,11 @@ export const createPost = async (postData: CreatePostRequest): Promise<ApiRespon
 // Update an existing post
 export const updatePost = async (postData: UpdatePostRequest): Promise<ApiResponse<Post>> => {
   try {
+    // If post is "fake" (id > 100), just return it without calling API
+    if (postData.id > 100) {
+      return { data: postData }
+    }
+
     const response = await fetch(`${API_BASE_URL}/posts/${postData.id}`, {
       method: "PUT",
       headers: {
@@ -58,15 +63,17 @@ export const updatePost = async (postData: UpdatePostRequest): Promise<ApiRespon
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to update post: ${response.statusText}`)
+      throw new Error("Failed to update post")
     }
 
     const data: Post = await response.json()
     return { data }
   } catch (error) {
-    return { error: handleApiError(error) }
+    return { error: (error as Error).message }
   }
 }
+
+
 
 // Delete a post
 export const deletePost = async (id: number): Promise<ApiResponse<boolean>> => {
