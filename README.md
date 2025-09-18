@@ -3,6 +3,10 @@
 A small **React + TypeScript** application with full **CRUD functionality** using the [JSONPlaceholder API](https://jsonplaceholder.typicode.com).  
 
 ---
+## Notes
+
+- In real-world projects, I would use a `.env` file for environment variables to keep configuration flexible and secure.  
+- Since this project uses a public API (`https://jsonplaceholder.typicode.com`), I’ve inlined the API URL directly in the code for easier review and to avoid setup issues when you run it locally.
 
 ## 🚀 Features  
 - Fetch & display posts (title + body, limited to 10)  

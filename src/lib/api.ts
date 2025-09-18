@@ -1,6 +1,6 @@
 import type { Post, CreatePostRequest, UpdatePostRequest, ApiResponse } from "../types/post"
 
-const API_BASE_URL = import.meta.env.VITE_API_URL
+const API_BASE_URL = "https://jsonplaceholder.typicode.com"
 
 // API error handler
 const handleApiError = (error: unknown): string => {
